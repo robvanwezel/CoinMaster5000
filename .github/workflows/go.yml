@@ -26,3 +26,12 @@ jobs:
       
     - name: Build
       run: go build -v ./cmd/coinmaker
+
+    - name: Upload a Build Artifact
+      uses: actions/upload-artifact@v7.0.2
+      with:
+          name: coinmaster5000
+          path: ./cmd/coinmaker/coinmaker
+          if-no-files-found: warn
+          retention-days: 90
+          archive: true
