@@ -2,6 +2,7 @@ package coin_test
 
 import (
 	"bytes"
+	"encoding/binary"
 	"image"
 	"image/color"
 	"image/png"
@@ -337,6 +338,97 @@ func TestRimWidthZeroSkipsRim(t *testing.T) {
 	}
 	if abs(maxZ-coin.CoinBackThicknessMM) > eps {
 		t.Fatalf("with rim disabled, max Z = %v, want back thickness %v", maxZ, coin.CoinBackThicknessMM)
+	}
+}
+
+// TestWallWindingOutward is a regression test for inverted side walls:
+// every vertical wall triangle on the outer perimeter must wind so that
+// its geometric normal points away from the coin centre, and hole walls
+// must point into the hole. Back-face-culling viewers (macOS QuickLook,
+// most slicers) otherwise render the sides as see-through.
+func TestWallWindingOutward(t *testing.T) {
+	const size = 96
+	img := image.NewGray(image.Rect(0, 0, size, size))
+	for y := 0; y < size; y++ {
+		for x := 0; x < size; x++ {
+			img.SetGray(x, y, color.Gray{Y: 128})
+		}
+	}
+	var pngBuf bytes.Buffer
+	if err := png.Encode(&pngBuf, img); err != nil {
+		t.Fatalf("encode png: %v", err)
+	}
+	holeMM := 6.0
+	var stlBuf bytes.Buffer
+	if err := coin.Generate(&pngBuf, &stlBuf, coin.Options{
+		HoleDiameterMM: holeMM,
+		XYResolution:   64,
+	}); err != nil {
+		t.Fatalf("generate: %v", err)
+	}
+	stl := stlBuf.Bytes()
+
+	// The hole's centre in model space (Y up, matching the PNG's top row):
+	// horizontally centred, its top edge one rim width below the outer top
+	// edge (rim is on by default) → CY = halfH − rim − holeR.
+	holeCY := coin.CoinDiameterMM/2 - coin.CoinRimWidthMM - holeMM/2
+
+	outerOK, outerBad, holeOK, holeBad := 0, 0, 0, 0
+	rd := bytes.NewReader(stl)
+	if _, err := rd.Seek(80, 0); err != nil {
+		t.Fatalf("seek: %v", err)
+	}
+	var n uint32
+	if err := binary.Read(rd, binary.LittleEndian, &n); err != nil {
+		t.Fatalf("read count: %v", err)
+	}
+	for i := 0; i < int(n); i++ {
+		var rec [12]float32 // normal + 3 vertices
+		if err := binary.Read(rd, binary.LittleEndian, &rec); err != nil {
+			t.Fatalf("read triangle %d: %v", i, err)
+		}
+		if _, err := rd.Seek(2, 1); err != nil { // attribute byte count
+			t.Fatalf("skip attrs %d: %v", i, err)
+		}
+		ax, ay, az := float64(rec[3]), float64(rec[4]), float64(rec[5])
+		bx, by, bz := float64(rec[6]), float64(rec[7]), float64(rec[8])
+		cx, cy, cz := float64(rec[9]), float64(rec[10]), float64(rec[11])
+		ux, uy, uz := bx-ax, by-ay, bz-az
+		vx, vy, vz := cx-ax, cy-ay, cz-az
+		nx, ny, nz := uy*vz-uz*vy, uz*vx-ux*vz, ux*vy-uy*vx
+		l := math.Sqrt(nx*nx + ny*ny + nz*nz)
+		if l < 1e-12 || math.Abs(nz)/l > 0.3 {
+			continue // skip degenerate and top/bottom faces
+		}
+		mx, my := (ax+bx+cx)/3, (ay+by+cy)/3
+		dHole := math.Hypot(mx, my-holeCY)
+		dOut := math.Hypot(mx, my)
+		holeBand := holeMM / 2
+		axisDot := nx*-mx + ny*-(my-holeCY)
+		switch {
+		// Hole wall: normal must point toward the hole axis. The band is
+		// loose (+1mm for grid quantisation), so the outer perimeter wall
+		// near the hole can fall inside it; those point away from the coin
+		// centre and are left to the outer case instead.
+		case dHole < holeBand+1 && axisDot > 0:
+			holeOK++
+		case dOut > coin.CoinDiameterMM/2-coin.CoinRimWidthMM-0.5 && axisDot <= 0:
+			// Outer wall: normal must point away from the centre.
+			if nx*mx+ny*my > 0 {
+				outerOK++
+			} else {
+				outerBad++
+			}
+		}
+	}
+	if outerOK == 0 || holeOK == 0 {
+		t.Fatalf("no wall triangles classified (outer %d, hole %d)", outerOK, holeOK)
+	}
+	if outerBad != 0 {
+		t.Errorf("outer wall: %d inward-wound of %d", outerBad, outerBad+outerOK)
+	}
+	if holeBad != 0 {
+		t.Errorf("hole wall: %d outward-wound of %d", holeBad, holeBad+holeOK)
 	}
 }
 

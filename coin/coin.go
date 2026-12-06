@@ -644,11 +644,13 @@ func buildCoinMesh(img image.Image, opts Options) mesh {
 // point on the outward (empty) side of the edge so normals face out of the solid.
 func addRimWall(m *mesh, p, q sample, outX, outY float64) {
 	ex, ey := q.top.x-p.top.x, q.top.y-p.top.y
-	// Perpendicular in XY for winding p→q: (ey, -ex).
+	// For the quad p.top→q.top→q.bot→p.bot the face normal is
+	// edge×(bot−top) = (−ey, ex) in XY. Point that perpendicular at the
+	// empty side; flip the order when it does not.
 	midX := (p.top.x + q.top.x) / 2
 	midY := (p.top.y + q.top.y) / 2
 	ox, oy := outX-midX, outY-midY
-	if ey*ox+(-ex)*oy < 0 {
+	if (-ey)*ox+ex*oy < 0 {
 		p, q = q, p
 	}
 	m.add(p.top, q.top, q.bot)
