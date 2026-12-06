@@ -41,6 +41,7 @@ Load a depth map (drag & drop onto the marked zone or click the [Open PNG...] bu
 
 - [Input image requirements](docs/input_images.md)
 - [Using the generated STL files in Makera Studio](docs/makera_studio.md)
+- [Frequently Asked Questions (hypothetically)](docs/faq.md)
 
 ## License
 

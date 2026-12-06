@@ -46,7 +46,7 @@ The paths will look something like this - note the edge area specifically, it sh
 Run a preview</p>
 
 <p align="center"><img src="images/makera-10.png" alt="Final preview" width="80%"/><br/>
-The completed preview should look like this: no contour cut around the coin shape (as our blank is already actually a round coin already, but that's not reflected in the preview)</p>
+The completed preview should look like this: no contour cut around the coin shape (as our blank is actually a round coin already, but that's not reflected in the preview)</p>
 
 ## More information
 

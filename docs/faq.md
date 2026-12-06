@@ -26,3 +26,6 @@ It's the first name that came to mind, but I'll try to analyze why.
 "Master" because it works pretty well, so might as well pretend it has mastered its function (for marketing purposes).
 
 "5000" because in the past, sometimes the year 2000 was used to make things sound futuristic. Then the actual year 2000 came and went, and all we got was planned obsolescence, enshittification, and subscription services. Anyway, the year 5000 is far enough away that everybody who is alive today will definitely be dead by then, so it is my way of future proofing the futuristic feel by ensuring nobody can ever tell me "hey, turns out the year 5000 isn't all that great either".
+
+### Did you star your own GitHub repo?
+Yes, if even the creator doesn't like their own repo, why would anyone else?
