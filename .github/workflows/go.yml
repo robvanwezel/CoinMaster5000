@@ -48,13 +48,13 @@ jobs:
       - name: Build
         run: >
           go build -v
-          -o ./dist/coinmaker-cli-${{ matrix.goos }}-${{ matrix.goarch }}${{ matrix.ext }}
+          -o ./dist/coinmaster5000-cli-${{ matrix.goos }}-${{ matrix.goarch }}${{ matrix.ext }}
           ./cmd/coinmaker
       - name: Upload artifact
         uses: actions/upload-artifact@v7.0.2
         with:
-          name: coinmaker-cli-${{ matrix.goos }}-${{ matrix.goarch }}
-          path: ./dist/coinmaker-cli-${{ matrix.goos }}-${{ matrix.goarch }}${{ matrix.ext }}
+          name: coinmaster5000-cli-${{ matrix.goos }}-${{ matrix.goarch }}
+          path: ./dist/coinmaster5000-cli-${{ matrix.goos }}-${{ matrix.goarch }}${{ matrix.ext }}
           if-no-files-found: warn
           retention-days: 90
           archive: true
@@ -74,9 +74,6 @@ jobs:
           - goos: darwin
             goarch: arm64
             ext: ""
-          - goos: darwin
-            goarch: amd64
-            ext: ""
     env:
       GOOS: ${{ matrix.goos }}
       GOARCH: ${{ matrix.goarch }}
@@ -89,13 +86,13 @@ jobs:
       - name: Build
         run: >
           go build -v -trimpath -ldflags "-s -w"
-          -o ./dist/coinmaker-ui-${{ matrix.goos }}-${{ matrix.goarch }}${{ matrix.ext }}
+          -o ./dist/coinmaster5000-ui-${{ matrix.goos }}-${{ matrix.goarch }}${{ matrix.ext }}
           ./cmd/coinui
       - name: Upload artifact
         uses: actions/upload-artifact@v7.0.2
         with:
-          name: coinmaker-ui-${{ matrix.goos }}-${{ matrix.goarch }}
-          path: ./dist/coinmaker-ui-${{ matrix.goos }}-${{ matrix.goarch }}${{ matrix.ext }}
+          name: coinmaster5000-ui-${{ matrix.goos }}-${{ matrix.goarch }}
+          path: ./dist/coinmaster5000-ui-${{ matrix.goos }}-${{ matrix.goarch }}${{ matrix.ext }}
           if-no-files-found: warn
           retention-days: 90
           archive: true
