@@ -4,12 +4,12 @@
 ![CoinMaster5000 banner](docs/images/banner.png)
 
 <p align="center">
-  <a href="https://github.com/robvanwezel/CoinMaker5000/actions/workflows/go.yml"><img src="https://github.com/robvanwezel/CoinMaster5000/actions/workflows/go.yml/badge.svg" alt="Build"></a>
+  <a href="https://github.com/robvanwezel/CoinMaster5000/actions/workflows/go.yml"><img src="https://github.com/robvanwezel/CoinMaster5000/actions/workflows/go.yml/badge.svg" alt="Build"></a>
   <img src="https://img.shields.io/badge/Go-1.25-00ADD8?logo=go&logoColor=white" alt="Go 1.25">
   <img src="https://img.shields.io/badge/CGO--free-yes-brightgreen" alt="CGO-free">
   <img src="https://img.shields.io/badge/platform-Windows%20%7C%20macOS-lightgrey" alt="Windows, macOS, Linux">
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="License: MIT"></a>
-  <a href="https://api.reuse.software/info/github.com/robvanwezel/CoinMaker5000"><img src="https://api.reuse.software/badge/github.com/robvanwezel/CoinMaker5000" alt="REUSE Status: Fail (until published)"></a>
+  <a href="https://api.reuse.software/info/github.com/robvanwezel/CoinMaster5000"><img src="https://api.reuse.software/badge/github.com/robvanwezel/CoinMaster5000" alt="REUSE Status: Fail (until published)"></a>
 </p>
 
 Turn a PNG depth map into a coin-shaped binary STL, ready for CNC engraving or 3D printing.
@@ -21,7 +21,7 @@ The source code contains both the desktop app and a CLI app that can be built fo
 
 ## The app
 
-![CoinMaker5000 desktop UI](docs/images/app-screenshot.png)
+![CoinMaster5000 desktop UI](docs/images/app-screenshot.png)
 
 Load a depth map (drag & drop or dialog), tune diameter, thickness, relief,
 rim, shape and hole, and the STL regenerates live in the orbitable 3D view. Click [Save STL...] once you're happy with the result to store the file to disk.
