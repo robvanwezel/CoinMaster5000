@@ -1,3 +1,6 @@
+<!-- SPDX-FileCopyrightText: 2026 Rob van Wezel <https://github.com/robvanwezel> -->
+<!-- SPDX-License-Identifier: MIT -->
+
 # Frequently Asked Questions
 
 ### Has anyone every actually asked anything about this product?

@@ -1,3 +1,6 @@
+<!-- SPDX-FileCopyrightText: 2026 Rob van Wezel <https://github.com/robvanwezel> -->
+<!-- SPDX-License-Identifier: MIT -->
+
 # Input image requirements
 
 While technically you can use any PNG as input, a regular photo won't result in a nice coin STL file. You will need a grayscale PNG that represents depth information. By default, white = near, black is far, but the app allows you to invert this if needed.

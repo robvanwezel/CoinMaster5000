@@ -1,3 +1,6 @@
+<!-- SPDX-FileCopyrightText: 2026 Rob van Wezel <https://github.com/robvanwezel> -->
+<!-- SPDX-License-Identifier: MIT -->
+
 # Using the generated STL files in Makera Studio
 
 > The information of this document is about an external application, not CoinMaster5000 itself. Makera Studio is still in active development as well, and changes are expected to occur regularly. Below information was correct on December 6th, 2026.
