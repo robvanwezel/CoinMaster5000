@@ -17,7 +17,7 @@ Black pixels become the base slab, white pixels rise to full relief.
 
 The release version contains a desktop app (Windows/macOS only) with a live 3D preview via software renderer.
 
-The source code also contains a CLI app that can be built for Linux (as well as Windows or macOS).
+The source code contains both the desktop app and a CLI app that can be built for Linux as well as Windows/macOS.
 
 ## The app
 
@@ -26,7 +26,9 @@ The source code also contains a CLI app that can be built for Linux (as well as 
 Load a depth map (drag & drop or dialog), tune diameter, thickness, relief,
 rim, shape and hole, and the STL regenerates live in the orbitable 3D view. Click [Save STL...] once you're happy with the result to store the file to disk.
 
-To get the best results for the "brass" material, find and download an HDRI file (I used [this one](https://polyhaven.com/a/industrial_pipe_and_valve_01) for the screenshots), rename it to "environment.hdr" and place it in the application folder.
+>The default total height of a coin is set to **2.85mm** (2mm from bottom of coin to base, 0.85 mm from base to top of coin). This intentionally carves away a bit more material than needed from a 3mm thick coin, to reduce the risk of height misalignment issues causing a 'flattened' relief.
+
+To get the best display results for the "brass" material, find and download an HDRI file (I used [this one](https://polyhaven.com/a/industrial_pipe_and_valve_01) for the screenshots), rename it to "environment.hdr" and place it in the application folder. I did not want to deal with any potential licensing issues here so I did not include it with the project, but the application runs fine without it.
 
 ## Input image requirements
 
@@ -45,15 +47,17 @@ generate a black and white ambient occlusion map for image 1, with the deeper / 
 
 The default settings are what I always use - it's more than sufficient resolution for a 40mm brass coin. I may try to use a higher Z resolution in my next project though, not sure if that actually offers improved quality.
 
-First, use the **"3-Axis Relief Carving"** guided mode set your stock size (e.g. 40x40x3mm brass coin or 100x100x3mm brass square blank) to import the generated STL file and calculate the default paths using your selected CNC bits.
+I do not recommend having it generate a hole: this was an experimental feature, and it doesn't work well with the engraving workflow. It's best to do this with a separate pocket operation instead. Generating a small hole with this tool *can* be useful as a guide for the pocket operation location though.
 
-If you're cutting the coin out of a larger rectangular blank, you should be set to go from here. However, if you're already starting out with a coin blank, there are some more steps to take:
+First, use the **"3-Axis Relief Carving"** guided mode, set your stock size (e.g. 40x40x3mm brass coin or 100x100x3mm brass square blank), import the generated STL file, and calculate the default paths using your selected CNC bits.
+
+If you're cutting the coin out of a larger rectangular blank, you should be set to go from here. However, if you're already starting out with a coin blank, there are some more steps to take after guided mode calculations are complete:
+
 - Edit the roughing pass and make sure that it's set to "Inside", then recalculate it.
 - Edit each finishing pass (in order of operation) and make sure they are also set to "Inside", then recalculate as well.
-- Remove the contour pass
+- Remove the contour pass (you can already do this in the guided part, but also afterwards)
 
-Following these steps prevents the machine from trying to engrave outside the edge of your coin, which could cause various issues.
-
+Following these steps prevents the machine from trying to engrave the area outside the edge of your coin, which could cause various issues.
 
 ## License
 
