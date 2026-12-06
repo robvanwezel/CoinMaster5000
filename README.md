@@ -4,10 +4,10 @@
 ![CoinMaster5000 banner](docs/images/banner.png)
 
 <p align="center">
-  <a href="https://github.com/robvanwezel/CoinMaker5000/actions/workflows/go.yml"><img src="https://github.com/robvanwezel/CoinMaker5000/actions/workflows/go.yml/badge.svg" alt="Build"></a>
+  <a href="https://github.com/robvanwezel/CoinMaker5000/actions/workflows/go.yml"><img src="https://github.com/robvanwezel/CoinMaster5000/actions/workflows/go.yml/badge.svg" alt="Build"></a>
   <img src="https://img.shields.io/badge/Go-1.25-00ADD8?logo=go&logoColor=white" alt="Go 1.25">
   <img src="https://img.shields.io/badge/CGO--free-yes-brightgreen" alt="CGO-free">
-  <img src="https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-lightgrey" alt="Windows, macOS, Linux">
+  <img src="https://img.shields.io/badge/platform-Windows%20%7C%20macOS-lightgrey" alt="Windows, macOS, Linux">
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="License: MIT"></a>
   <a href="https://api.reuse.software/info/github.com/robvanwezel/CoinMaker5000"><img src="https://api.reuse.software/badge/github.com/robvanwezel/CoinMaker5000" alt="REUSE Status: Fail (until published)"></a>
 </p>
