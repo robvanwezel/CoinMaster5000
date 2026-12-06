@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 Rob van Wezel <https://github.com/robvanwezel>
+// SPDX-License-Identifier: MIT
+
 module coinmaker5000
 
 go 1.25

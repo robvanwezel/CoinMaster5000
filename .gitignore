@@ -1,34 +1,23 @@
-# If you prefer the allow list template instead of the deny list, see community template:
-# https://github.com/github/gitignore/blob/main/community/Golang/Go.AllowList.gitignore
-#
-# Binaries for programs and plugins
-*.exe
-*.exe~
-*.dll
-*.so
-*.dylib
+# SPDX-FileCopyrightText: 2026 Rob van Wezel <https://github.com/robvanwezel>
+# SPDX-License-Identifier: MIT
 
-# Test binary, built with `go test -c`
-*.test
+# build-win.sh / build-mac.sh output
+dist/
 
-# Code coverage profiles and other test artifacts
-*.out
-coverage.html
-coverage.txt
-coverage.xml
-*.coverprofile
-profile.cov
+# macOS Finder metadata (matches at any directory depth)
+.DS_Store
+# Windows Explorer metadata
+Thumbs.db
 
-# Dependency directories (remove the comment below to include it)
-# vendor/
+# Local-only environment map (loaded at runtime next to the binary;
+# not distributed, licensing not declared). Keep your copy on disk.
+assets/environment.hdr
 
-# Go workspace file
-go.work
-go.work.sum
-
-# env file
-.env
-
-# Editor/IDE
-# .idea/
-# .vscode/
+# Local test samples and stray build outputs (repo/testdata is unaffected)
+/*.png
+/*.stl
+/coinmaker
+/coinui
+/cmd/coinmaker/coinmaker
+/cmd/coinui/coinui
+/cursor_*.md

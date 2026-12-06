@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 Rob van Wezel <https://github.com/robvanwezel>
+// SPDX-License-Identifier: MIT
+
 // Package coin converts a PNG depth map into a coin-shaped STL mesh.
 package coin
 

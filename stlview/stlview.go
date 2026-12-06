@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 Rob van Wezel <https://github.com/robvanwezel>
+// SPDX-License-Identifier: MIT
+
 // Package stlview renders binary STL meshes with a pure-Go software
 // rasterizer: perspective projection, an orbit camera, painter's-algorithm
 // hidden-surface removal, Gouraud (per-vertex smooth) shading, and three
