@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 Rob van Wezel <https://github.com/robvanwezel>
+// SPDX-License-Identifier: MIT
+
 package main
 
 import (

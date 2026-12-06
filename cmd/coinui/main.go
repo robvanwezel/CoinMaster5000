@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 Rob van Wezel <https://github.com/robvanwezel>
+// SPDX-License-Identifier: MIT
+
 // Command coinui is the CoinMaker5000 desktop UI: load a PNG depth map,
 // tune the coin options, regenerate the STL, inspect it in an interactive
 // 3D view, and save it to disk. Pure Go: builds with CGO_ENABLED=0.

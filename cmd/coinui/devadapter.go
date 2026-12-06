@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 Rob van Wezel <https://github.com/robvanwezel>
+// SPDX-License-Identifier: MIT
+
 //go:build coinui_dev
 
 // Dev adapter: links GOUI's local automation server (semantic snapshots,
