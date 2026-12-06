@@ -1,0 +1,12 @@
+# SPDX-FileCopyrightText: 2026 Rob van Wezel <https://github.com/robvanwezel>
+# SPDX-License-Identifier: MIT
+
+version = 1
+
+# Documentation images: screenshots and renders produced with this project
+# (or supplied by the author); MIT like the code.
+[[annotations]]
+path = "docs/images/*.png"
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 Rob van Wezel <https://github.com/robvanwezel>"
+SPDX-License-Identifier = "MIT"
